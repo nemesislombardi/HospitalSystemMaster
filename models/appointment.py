@@ -1,5 +1,6 @@
 from datetime import datetime
 
+
 class Appointment():
     def __init__(self, appointmentID, doctor, patient, date):
         self.appointmentID = appointmentID
