@@ -1,5 +1,6 @@
 from models.person import Person
 
+
 class Doctor(Person):
     def __init__(self, name, surname, age, phone, doctorID, specialization, experience):
         super().__init__(name, surname, age, phone)
