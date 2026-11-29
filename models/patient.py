@@ -3,9 +3,9 @@ from models.person import Person
 class Patient(Person):
     def __init__(self, name, surname, age, phone, patientID, bloodGroup, medicalHistory):
         super().__init__(name, surname, age, phone)
-        self.patientID = patientID # public
-        self._bloodGroup = self.validateBloodGroup(bloodGroup) # protected
-        self.__medicalHistory = medicalHistory # private
+        self.patientID = patientID
+        self._bloodGroup = self.validateBloodGroup(bloodGroup)
+        self.__medicalHistory = medicalHistory
 
     def validateBloodGroup(self, blood):
         bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
