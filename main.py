@@ -46,8 +46,8 @@ def main():
             doctorSurname = getText("Surname: ")
             doctorAge = getInt("Age: ")
 
-            while doctorAge < 18:
-                print("Enter valid age, must be 18+.")
+            while doctorAge < 18 or doctorAge > 65:
+                print("Enter valid age 18-65.")
                 doctorAge = getInt("Age: ")
 
             doctorSpecialization = getText("Specialization: ")
@@ -63,15 +63,16 @@ def main():
                     print(e)
 
             hospital.addDoctor(doctor)
+            input("\nPress ENTER to continue...")
 
 
         elif choice == 2:
             patientName = getText("Name: ")
             patientSurname = getText("Surname: ")
-            patientAge = getInt("Age: ", 0)
-            
-            while patientAge < 0:
-                print("Age cannot be negative.")
+            patientAge = getInt("Age: ")
+
+            while patientAge < 0 or patientAge > 120:
+                print("Enter valid age 0-120")
                 patientAge = getInt("Age: ")
 
             medicalHistory = input("Medical History (leave empty if none): ").strip()
@@ -88,3 +89,19 @@ def main():
                     print(e)
 
             hospital.addPatient(patient)
+            input("\nPress ENTER to continue...")
+
+        elif choice == 3:
+            hospital.showDoctors()
+            input("\nPress ENTER to continue...")
+
+        elif choice == 4:
+            hospital.showPatients
+            input("\nPress ENTER to continue...")
+
+        elif choice == 5:
+            
+
+
+
+main()

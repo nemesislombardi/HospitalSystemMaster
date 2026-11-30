@@ -18,6 +18,7 @@ class Patient(Person):
 
     def showInfo(self):
         super().showInfo()
+        print("=" * 30)
         print("Patient Information")
         print("-" *30)
         print(f"Patient ID: {self.patientID}")
