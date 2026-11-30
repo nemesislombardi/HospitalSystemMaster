@@ -66,4 +66,25 @@ def main():
 
 
         elif choice == 2:
+            patientName = getText("Name: ")
+            patientSurname = getText("Surname: ")
+            patientAge = getInt("Age: ", 0)
             
+            while patientAge < 0:
+                print("Age cannot be negative.")
+                patientAge = getInt("Age: ")
+
+            medicalHistory = input("Medical History (leave empty if none): ").strip()
+            if not medicalHistory:
+                medicalHistory = "None"
+
+            while True:
+                try:
+                    patientPhone = getText("Phone: ")
+                    patientBlood = getText("Blood Group: ")
+                    patient = Patient(patientName, patientSurname, patientAge, patientPhone, 0, patientBlood, medicalHistory)
+                    break
+                except ValueError as e:
+                    print(e)
+
+            hospital.addPatient(patient)
