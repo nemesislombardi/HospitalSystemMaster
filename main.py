@@ -1,6 +1,7 @@
 from models.doctor import Doctor
 from models.patient import Patient
 from models.hospital import Hospital
+from models.appointment import Appointment
 
 def getInt(text):
     while True:
@@ -96,12 +97,39 @@ def main():
             input("\nPress ENTER to continue...")
 
         elif choice == 4:
-            hospital.showPatients
+            hospital.showPatients()
             input("\nPress ENTER to continue...")
 
         elif choice == 5:
-            
+            doctorID = getInt("Enter doctor ID: ")
+            patientID = getInt("Enter patient ID: ")
 
+            while True:
+                try:
+                    day = getInt("Enter Day: ")
+                    month = getInt("Enter Month: ")
+                    year = getInt("Enter Year: ")
+                    hour = getInt("Enter Hour: ")
+                    minute = getInt("Enter Minute: ")
+                    appointmentDate = Appointment.validateDate(day, month, year, hour, minute)
+                    break
+                except ValueError as e:
+                    print(e)
+
+            hospital.createAppointment(doctorID, patientID, appointmentDate)
+            input("\nPress ENTER to continue...")
+
+        elif choice == 6:
+            hospital.showAppointments()
+            input("\nPress ENTER to continue...")
+
+        elif choice == 0:
+            print("Closing...")
+            break
+
+        else:
+            print("Invalid choice.")
+            input("\nPress ENTER to continue...")
 
 
 main()

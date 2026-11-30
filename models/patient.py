@@ -27,6 +27,3 @@ class Patient(Person):
 
     def getMedicalHistory(self):
         return self.__medicalHistory
-
-    def updateMedicalHistory(self, newHistory):
-        self.__medicalHistory = newHistory

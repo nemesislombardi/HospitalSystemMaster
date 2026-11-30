@@ -2,10 +2,10 @@ from datetime import datetime
 
 
 class Appointment():
-    def __init__(self, appointmentID, doctor, patient, date):
+    def __init__(self, appointmentID, doctorID, patientID, date):
         self.appointmentID = appointmentID
-        self.doctor = doctor
-        self.patient = patient
+        self.doctor = doctorID
+        self.patient = patientID
         self.date = date
 
     def showInfo(self):
